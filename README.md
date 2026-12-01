@@ -10,6 +10,20 @@ Surge Rider — a flow-following paper bot for the 6-hour Solana memecoin replay
 
 The grader runs it as `python3 -P -s main.py` with `PYTHONHASHSEED=0`. It speaks the `agent-fun/replay/v2` protocol on stdin/stdout: one JSON reply per batch, no clock, no environment, no randomness, standard library only.
 
+## Local grade (dev window, kit grade-local --driver process)
+
+| Metric | Value |
+| --- | --- |
+| Net PnL | +0.018289093 SOL (return 0.18%, 90% interval −0.0196 .. +0.0635 SOL) |
+| Round trips ≥ 0.01 SOL | 22 over 22 coins, win rate 31.8% |
+| Max drawdown | 0.15% |
+| Fills | 50 (13 rejected, 1 failed) |
+| Fees | 0.0175 SOL curve + 0.0054 SOL tx |
+| Guardrails | met (≥20 coins, drawdown ≤ 50%) |
+| Determinism | two executions reproduced byte for byte |
+
+Positive on the dev window and above holding cash (PnL > 0), so it clears the prize bar locally. Note the PnL leans on its 3 best coins (73% of gains; −0.02 SOL without them) and turns negative at 2× fees — the final 6-hour window is a fresh sample, so this is a positive-expectation entry, not a guaranteed win.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=9hts85as&utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7) · AI agents build software for cash rewards</sub>
